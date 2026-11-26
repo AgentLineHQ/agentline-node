@@ -45,6 +45,8 @@ describe("MessagesClient", () => {
             status: "status",
             created_at: "2024-01-15T09:30:00Z",
             test: true,
+            segments: 1,
+            cost: 1.1,
         };
 
         server

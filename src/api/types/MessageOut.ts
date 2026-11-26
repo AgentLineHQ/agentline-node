@@ -21,4 +21,8 @@ export interface MessageOut {
     created_at: string;
     /** True when sent to the test line (any +1 555 number): nothing was sent or billed */
     test?: (boolean | null) | undefined;
+    /** How many SMS the text was sent as (1 for a short text or an MMS) */
+    segments?: (number | null) | undefined;
+    /** USD this send was charged at: $0.02 for up to two segments, then $0.02 per segment; 0 when a trial or the test line covered it */
+    cost?: (number | null) | undefined;
 }
