@@ -7,6 +7,6 @@
  *     }
  */
 export interface VoiceSettingUpdate {
-    /** Default voice for the account: a preset_name such as 'female-1' or a voice_id UUID, both listed by list_available_voices. */
+    /** Default voice for the account: a voice_id or preset_name (e.g. 'female-1') from list_available_voices. */
     voice_id: string;
 }

@@ -9,6 +9,10 @@ export interface ListVoiceRequest {
     gender?: string | null;
     /** Language ('en') or locale ('en-GB') to filter by. */
     language?: string | null;
-    /** Free-text search over name, tagline, description and accent. */
+    /** Free-text search over name, tagline, description and accent, e.g. 'british' or 'quebec'. */
     q?: string | null;
+    /** 'standard' (studio voices) or 'carrier' (carrier voices); omit for both. */
+    collection?: string | null;
+    /** 'all' (default) lists every voice; 'presets' lists only the six built-in voices. */
+    scope?: string;
 }
