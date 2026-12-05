@@ -9,12 +9,12 @@
 export interface NumberProvision {
     /** ID of the AI agent to assign this phone number to (e.g. 'agt_abc123') */
     agent_id: string;
-    /** Country code for the phone number ('US' or 'CA') */
+    /** Country code for the phone number: 'US' or 'CA' (+1), or 'GB' for a UK mobile number (+44 7, voice and SMS; 'UK' is accepted too) */
     country?: string;
     /** 'local' for a number in a geographic area code, or 'tollfree' for a toll-free 8xx number */
     number_type?: string;
-    /** For local numbers, the area code the number should be in, written as 3 digits (US e.g. '212' NYC, '415' SF; Canada e.g. '416' Toronto, '604' Vancouver, '514' Montreal); other values make the purchase fail. For tollfree, a prefix such as '800' or '888' narrows the search and other values are ignored. Omit to take any available number. */
+    /** For local numbers, the area code the number should be in, written as 3 digits (US e.g. '212' NYC, '415' SF; Canada e.g. '416' Toronto, '604' Vancouver, '514' Montreal); other values make the purchase fail. For tollfree, a prefix such as '800' or '888' narrows the search and other values are ignored. Omit to take any available number. Not used for UK (GB) numbers, which have no area code choice. */
     area_code?: string | null;
-    /** Legacy search: digits the local number must contain, e.g. '555'. Used only for local numbers when area_code is omitted; prefer area_code. */
+    /** Legacy search: digits the local number must contain, e.g. '555'. Used only for local numbers when area_code is omitted; prefer area_code. Not used for UK (GB) numbers. */
     pattern?: string | null;
 }

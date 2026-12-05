@@ -8,9 +8,9 @@
             "client": "AgentLineClient"
         }
     },
-    "originGitCommit": "f790bae80a16181dd0d6496a62a70d8ea72e8557",
+    "originGitCommit": "3e7d6cb39a4fc2bfc82a187a86b7d6efd654da72",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
     "ciProvider": "github",
-    "sdkVersion": "0.0.54"
+    "sdkVersion": "0.0.55"
 }
