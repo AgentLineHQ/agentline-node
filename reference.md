@@ -1075,6 +1075,9 @@ from_number, to_number, direction, status and started_at; the call runs
 on its own. Check get_call_details for progress and call
 get_call_transcript once status is completed.
 
+To help the voice during the call, set stay_on_line to true and then loop
+on await_call_event: it hands you each question the voice cannot answer.
+
 Test line: any +1 555 number (e.g. +15555550100) reaches no one. The call
 is not dialled or billed; it returns status 'completed' with test=true
 and a short transcript, and fires call.completed. Use it to test.
