@@ -12,4 +12,6 @@ export interface WebhookCapabilities {
     briefing?: boolean | undefined;
     /** Pushes partial/progress updates while it works. */
     streams_progress?: boolean | undefined;
+    /** Answers an inbound call's wake. call.received then carries a wake object with the call's listen_url: start listening there at once (the MCP tool await_call_event does it) and answer the voice's questions on that call. The phone keeps ringing for a few seconds while your runtime starts. */
+    call_wake?: boolean | undefined;
 }

@@ -1075,8 +1075,10 @@ from_number, to_number, direction, status and started_at; the call runs
 on its own. Check get_call_details for progress and call
 get_call_transcript once status is completed.
 
-To help the voice during the call, set stay_on_line to true and then loop
-on await_call_event: it hands you each question the voice cannot answer.
+To help the voice during the call, loop on await_call_event when the
+response says stay_on_line: true. It hands you each question the voice
+cannot answer. That is the default for an agent with no connector or
+webhook; set stay_on_line to true to force it, false to turn it off.
 
 Test line: any +1 555 number (e.g. +15555550100) reaches no one. The call
 is not dialled or billed; it returns status 'completed' with test=true

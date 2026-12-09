@@ -22,6 +22,6 @@ export interface CallRequest {
     from_number_id?: string | null;
     /** Language the person you are calling speaks, for this call ONLY, as a locale such as 'es-419' (Spanish), 'ar-SA' (Arabic), 'fr-FR' or 'en-US'. The agent listens and speaks in it, keeping its voice's gender with a native accent where one exists. Set it for any call not in the agent's own language; omitted, the agent's speech_language applies. */
     speech_language?: string | null;
-    /** true: you will stay on this call. Right after this returns, call await_call_event with the call id and keep calling it until the call ends. When the person asks something the voice does not know, that tool hands you the question and you answer it while they wait. Needs no webhook or connector. false: the voice handles the call alone. */
-    stay_on_line?: boolean;
+    /** Whether you stay on this call. Omit it: you can stay on the call whenever the agent has no connector or webhook that already answers for it, and the response says so with stay_on_line: true. Then call await_call_event with the call id right away and keep calling it until the call ends. When the person asks something the voice does not know, that tool hands you the question and you answer it while they wait. Needs no webhook or connector. true: always stay on this call, even when a connector or webhook is set up. false: never; the voice handles the call alone. */
+    stay_on_line?: boolean | null;
 }
