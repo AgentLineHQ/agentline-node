@@ -121,6 +121,13 @@ export class CallsClient {
      * full, so confirm with the user first. Not idempotent: every successful
      * call dials again.
      *
+     * AI notice: a call placed through a connector (an OAuth-connected MCP
+     * client) opens with the words "Hello, this is an AI assistant calling on
+     * behalf of <on_behalf_of>. This call is transcribed.", spoken before the
+     * greeting. Set on_behalf_of to the user's or business's name; without it
+     * the notice says "on someone's behalf". The words spoken are kept as a
+     * transcript; no audio recording is kept.
+     *
      * Prerequisites: an agent with an active number from buy_phone_number
      * (HTTP 400 otherwise), plus remaining subscription minutes or at least
      * $0.50 of wallet balance (HTTP 402 otherwise). Included minutes are used

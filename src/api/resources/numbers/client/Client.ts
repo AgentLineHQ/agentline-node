@@ -87,6 +87,10 @@ export class NumbersClient {
      * mobile number for "GB"), attaches it to the agent and
      * uses an included subscription number, or charges $3.00 to the wallet. Once attached, the agent can make
      * outbound calls, answers inbound calls and sends and receives SMS on this number. Existing numbers retain their carrier.
+     *
+     * AI notice: on a number bought through a connector (an OAuth-connected MCP
+     * client), every inbound call is answered with "Hello, you have reached an
+     * AI assistant. This call is transcribed." before the agent's greeting.
      * Each agent can have only one active number. UK numbers are always
      * mobile numbers with no area code choice: number_type "tollfree" is refused
      * and area_code and pattern are ignored for them.
