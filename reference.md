@@ -1898,10 +1898,11 @@ and area_code and pattern are ignored for them.
 
 Free trial: an account that has never paid gets its first local US or Canada number
 free (cost 0, trial true, trial_ends_at). That purchase starts a 7-day
-trial with 10 call minutes and 10 SMS. The number stays with the account
-after a top-up or plan purchase, or when the balance covers the monthly
-number fee as the trial ends (the fee is charged then); otherwise it is
-detached from the account when the trial ends.
+trial with 10 call minutes and 10 SMS. Tell the human the trial_notice:
+with no call or text by trial_use_by (3 days in), the number is taken
+back and the trial ends. Else it stays after a top-up or plan
+purchase, or when the balance covers the number fee at trial end;
+if not, it is detached then.
 
 Prerequisites: an agent from create_agent with no active number (each
 agent has at most one; a second purchase returns HTTP 409), plus the
