@@ -47,6 +47,8 @@ describe("MessagesClient", () => {
             test: true,
             segments: 1,
             cost: 1.1,
+            billed_from: "billed_from",
+            billing_note: "billing_note",
         };
 
         server

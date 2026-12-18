@@ -83,21 +83,23 @@ export class NumbersClient {
     /**
      * Buy a US + Canada or UK phone number for your AI agent.
      *
-     * Buys a real number from the carrier (+1 for country "US" or "CA", a +44 7
-     * mobile number for "GB"), attaches it to the agent and
-     * uses an included subscription number, or charges $3.00 to the wallet. Once attached, the agent can make
-     * outbound calls, answers inbound calls and sends and receives SMS on this number. Existing numbers retain their carrier.
+     * Buys a real number (+1 for country "US" or "CA", a +44 7 mobile number for
+     * "GB") and attaches it to the agent, which can then call, answer calls and
+     * text on it. Uses an included subscription number, or charges $3.00 to the
+     * wallet.
      *
      * AI notice: on a number bought through a connector (an OAuth-connected MCP
      * client), every inbound call is answered with "Hello, you have reached an
      * AI assistant. This call is transcribed." before the agent's greeting.
-     * Each agent can have only one active number. UK numbers are always
-     * mobile numbers with no area code choice: number_type "tollfree" is refused
-     * and area_code and pattern are ignored for them.
+     *
+     * UK numbers: never on a plan or the trial (HTTP 402 uk_not_in_trial). $5.00
+     * every 30 days from the wallet (HTTP 402 uk_wallet_insufficient if short);
+     * pass billing_note on. They call and text UK numbers only, and area_code
+     * and pattern are ignored. HTTP 409 uk_sold_out: none left, do not retry.
      *
      * Free trial: an account that has never paid gets its first local US or Canada number
-     * free (cost 0, trial true, trial_ends_at). That purchase starts a 7-day
-     * trial with 10 call minutes and 10 SMS. Tell the human the trial_notice:
+     * free (cost 0, trial true, trial_ends_at). That purchase
+     * starts a 7-day trial with 10 call minutes and 10 SMS. Tell the human the trial_notice:
      * with no call or text by trial_use_by (3 days in), the number is taken
      * back and the trial ends. Else it stays after a top-up or plan
      * purchase, or when the balance covers the number fee at trial end;
@@ -105,15 +107,14 @@ export class NumbersClient {
      *
      * Prerequisites: an agent from create_agent with no active number (each
      * agent has at most one; a second purchase returns HTTP 409), plus the
-     * trial's free number, a remaining subscription number allowance or $3.00 in
+     * trial's free number, a remaining number allowance or the fee in
      * the wallet (HTTP 402 otherwise; see get_account_balance).
      *
      * Returns the number's id (num_..., used by release_phone_number and as
      * from_number_id), phone_number, country, number_type, status, cost,
      * balance_remaining and a private number card link (card_url,
      * card_image_url, card_url_expires_at). After the purchase, tell the human
-     * about the card: card_message says what to pass on. If the account has an
-     * owner email, the card link is also emailed there.
+     * about the card: card_message says what to pass on.
      *
      * @param {AgentlineApi.NumberProvision} request
      * @param {NumbersClient.RequestOptions} requestOptions - Request-specific configuration.

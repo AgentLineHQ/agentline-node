@@ -15,7 +15,7 @@ export interface KeylessBuyBody {
     voicemail_message?: (string | null) | undefined;
     /** Owner's E.164 phone. Calls from it enter task mode, and it is the only live-call transfer destination. */
     owner_phone?: (string | null) | undefined;
-    /** Country code: 'US' or 'CA' */
+    /** Country code: 'US' or 'CA'. UK numbers need an AgentLine account (POST /v1/numbers) and cannot be bought here. */
     country?: string | undefined;
     /** 'local' or 'tollfree' */
     number_type?: string | undefined;

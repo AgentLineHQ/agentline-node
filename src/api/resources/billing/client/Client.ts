@@ -37,8 +37,17 @@ export class BillingClient {
      * (the 1st of each month, 00:00 UTC), not on the payment date.
      *
      * number_renewals lists each active number's next 30-day renewal: renews_at,
-     * covered_by_plan and renewal_fee (charged to the wallet when not covered),
-     * plus release_due_at when an unpaid number is scheduled for release.
+     * covered_by_plan, billed_from ("plan" or "wallet") and renewal_fee (charged
+     * to the wallet when not covered), plus release_due_at when an unpaid number
+     * is scheduled for release.
+     *
+     * uk: UK numbers and UK texts are always billed from the wallet at UK rates,
+     * never from the plan ($5.00 per number every 30 days, $0.08 per outbound
+     * and $0.05 per inbound SMS part; calls use plan minutes as usual). uk.rates
+     * is that rate card; uk.numbers counts the account's UK numbers;
+     * uk.renewals_next_30_days is what their renewals will take from the wallet
+     * and uk.wallet_covers_renewals whether the balance covers it. When it does
+     * not, uk.warning says so: tell the human to add balance.
      *
      * trial is null, or the account's free trial: status (pending until the
      * first number is provisioned, then active for 7 days; converted or

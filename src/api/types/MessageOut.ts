@@ -23,6 +23,10 @@ export interface MessageOut {
     test?: (boolean | null) | undefined;
     /** How many SMS the text was sent as (1 for a short text or an MMS) */
     segments?: (number | null) | undefined;
-    /** USD this send was charged at: $0.02 for up to two segments, then $0.02 per segment; 0 when a trial or the test line covered it */
+    /** USD this send was charged at: $0.02 for up to two segments, then $0.02 per segment; 0 when a trial or the test line covered it. From a UK (+44) number: $0.08 per segment, every segment, from the wallet */
     cost?: (number | null) | undefined;
+    /** 'wallet' when the text was sent from a UK number: UK texts are never covered by a plan or trial */
+    billed_from?: (string | null) | undefined;
+    /** For a UK text, how UK texts are billed; pass it on to the human */
+    billing_note?: (string | null) | undefined;
 }
