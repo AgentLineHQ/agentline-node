@@ -666,13 +666,6 @@ is that rate card; uk.numbers counts the account's UK numbers;
 uk.renewals_next_30_days is what their renewals will take from the wallet
 and uk.wallet_covers_renewals whether the balance covers it. When it does
 not, uk.warning says so: tell the human to add balance.
-
-trial is null, or the account's free trial: status (pending until the
-first number is provisioned, then active for 7 days; converted or
-expired), ends_at, call_seconds_remaining, sms_remaining and number_id of
-the free trial number. A top-up or plan converts the trial and keeps the
-number, as does a balance that covers the number fee when the trial ends
-(the fee is charged then); otherwise an expired trial's number is detached.
 </dd>
 </dl>
 </dd>
@@ -1088,13 +1081,15 @@ first; only uncovered call time is charged to the wallet.
 
 Returns right after dialing with the call id (call_...), agent_id,
 from_number, to_number, direction, status and started_at; the call runs
-on its own. Check get_call_details for progress and call
-get_call_transcript once status is completed.
+on its own.
 
-To help the voice during the call, loop on await_call_event when the
-response says stay_on_line: true. It hands you each question the voice
-cannot answer. That is the default for an agent with no connector or
-webhook; set stay_on_line to true to force it, false to turn it off.
+When the response says stay_on_line: true, stay on the call: loop on
+await_call_event (REST: POST the listen_url in the response) until it
+says 'ended'. It hands you each question the voice cannot answer. That is
+the default for an agent with no connector or webhook; set stay_on_line
+to true to force it, false to turn it off. Otherwise check
+get_call_details for progress. Either way, call get_call_transcript once
+the call is over.
 
 Test line: any +1 555 number (e.g. +15555550100) reaches no one. The call
 is not dialled or billed; it returns status 'completed' with test=true
@@ -1697,10 +1692,10 @@ test line then texts back once, which arrives as sms.received.
 
 The response reports segments (how many SMS the text was sent as) and
 cost (USD this send was charged at: $0.02 for up to two segments, then
-$0.02 per segment; 0 when a trial or the test line covered it).
+$0.02 per segment; 0 when the plan or the test line covered it).
 
 UK numbers: a text from a UK (+44) number costs $0.08 per segment, every
-segment, always from the wallet (never the plan or a trial); the response
+segment, always from the wallet (never the plan); the response
 adds billed_from "wallet" and a billing_note to pass on. A wallet short of
 it gets a 402 with error uk_wallet_insufficient. They send plain texts
 only: media_url gets a 400 with error uk_media_not_supported.
@@ -1908,23 +1903,14 @@ AI notice: on a number bought through a connector (an OAuth-connected MCP
 client), every inbound call is answered with "Hello, you have reached an
 AI assistant. This call is transcribed." before the agent's greeting.
 
-UK numbers: never on a plan or the trial (HTTP 402 uk_not_in_trial). $5.00
+UK numbers: never on a plan. $5.00
 every 30 days from the wallet (HTTP 402 uk_wallet_insufficient if short);
 pass billing_note on. They call and text UK numbers only, and area_code
 and pattern are ignored. HTTP 409 uk_sold_out: none left, do not retry.
 
-Free trial: an account that has never paid gets its first local US or Canada number
-free (cost 0, trial true, trial_ends_at). That purchase
-starts a 7-day trial with 10 call minutes and 10 SMS. Tell the human the trial_notice:
-with no call or text by trial_use_by (3 days in), the number is taken
-back and the trial ends. Else it stays after a top-up or plan
-purchase, or when the balance covers the number fee at trial end;
-if not, it is detached then.
-
 Prerequisites: an agent from create_agent with no active number (each
-agent has at most one; a second purchase returns HTTP 409), plus the
-trial's free number, a remaining number allowance or the fee in
-the wallet (HTTP 402 otherwise; see get_account_balance).
+agent has at most one; a second purchase returns HTTP 409), plus a
+remaining number allowance or the fee in the wallet (HTTP 402 otherwise; see get_account_balance).
 
 Returns the number's id (num_..., used by release_phone_number and as
 from_number_id), phone_number, country, number_type, status, cost,

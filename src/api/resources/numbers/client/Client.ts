@@ -92,23 +92,14 @@ export class NumbersClient {
      * client), every inbound call is answered with "Hello, you have reached an
      * AI assistant. This call is transcribed." before the agent's greeting.
      *
-     * UK numbers: never on a plan or the trial (HTTP 402 uk_not_in_trial). $5.00
+     * UK numbers: never on a plan. $5.00
      * every 30 days from the wallet (HTTP 402 uk_wallet_insufficient if short);
      * pass billing_note on. They call and text UK numbers only, and area_code
      * and pattern are ignored. HTTP 409 uk_sold_out: none left, do not retry.
      *
-     * Free trial: an account that has never paid gets its first local US or Canada number
-     * free (cost 0, trial true, trial_ends_at). That purchase
-     * starts a 7-day trial with 10 call minutes and 10 SMS. Tell the human the trial_notice:
-     * with no call or text by trial_use_by (3 days in), the number is taken
-     * back and the trial ends. Else it stays after a top-up or plan
-     * purchase, or when the balance covers the number fee at trial end;
-     * if not, it is detached then.
-     *
      * Prerequisites: an agent from create_agent with no active number (each
-     * agent has at most one; a second purchase returns HTTP 409), plus the
-     * trial's free number, a remaining number allowance or the fee in
-     * the wallet (HTTP 402 otherwise; see get_account_balance).
+     * agent has at most one; a second purchase returns HTTP 409), plus a
+     * remaining number allowance or the fee in the wallet (HTTP 402 otherwise; see get_account_balance).
      *
      * Returns the number's id (num_..., used by release_phone_number and as
      * from_number_id), phone_number, country, number_type, status, cost,

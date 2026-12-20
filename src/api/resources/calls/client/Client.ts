@@ -135,13 +135,15 @@ export class CallsClient {
      *
      * Returns right after dialing with the call id (call_...), agent_id,
      * from_number, to_number, direction, status and started_at; the call runs
-     * on its own. Check get_call_details for progress and call
-     * get_call_transcript once status is completed.
+     * on its own.
      *
-     * To help the voice during the call, loop on await_call_event when the
-     * response says stay_on_line: true. It hands you each question the voice
-     * cannot answer. That is the default for an agent with no connector or
-     * webhook; set stay_on_line to true to force it, false to turn it off.
+     * When the response says stay_on_line: true, stay on the call: loop on
+     * await_call_event (REST: POST the listen_url in the response) until it
+     * says 'ended'. It hands you each question the voice cannot answer. That is
+     * the default for an agent with no connector or webhook; set stay_on_line
+     * to true to force it, false to turn it off. Otherwise check
+     * get_call_details for progress. Either way, call get_call_transcript once
+     * the call is over.
      *
      * Test line: any +1 555 number (e.g. +15555550100) reaches no one. The call
      * is not dialled or billed; it returns status 'completed' with test=true

@@ -131,10 +131,10 @@ export class MessagesClient {
      *
      * The response reports segments (how many SMS the text was sent as) and
      * cost (USD this send was charged at: $0.02 for up to two segments, then
-     * $0.02 per segment; 0 when a trial or the test line covered it).
+     * $0.02 per segment; 0 when the plan or the test line covered it).
      *
      * UK numbers: a text from a UK (+44) number costs $0.08 per segment, every
-     * segment, always from the wallet (never the plan or a trial); the response
+     * segment, always from the wallet (never the plan); the response
      * adds billed_from "wallet" and a billing_note to pass on. A wallet short of
      * it gets a 402 with error uk_wallet_insufficient. They send plain texts
      * only: media_url gets a 400 with error uk_media_not_supported.

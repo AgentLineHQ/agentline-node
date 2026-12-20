@@ -49,13 +49,6 @@ export class BillingClient {
      * and uk.wallet_covers_renewals whether the balance covers it. When it does
      * not, uk.warning says so: tell the human to add balance.
      *
-     * trial is null, or the account's free trial: status (pending until the
-     * first number is provisioned, then active for 7 days; converted or
-     * expired), ends_at, call_seconds_remaining, sms_remaining and number_id of
-     * the free trial number. A top-up or plan converts the trial and keeps the
-     * number, as does a balance that covers the number fee when the trial ends
-     * (the fee is charged then); otherwise an expired trial's number is detached.
-     *
      * @param {BillingClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.AgentlineApiError}
