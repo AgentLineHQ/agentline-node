@@ -14,7 +14,7 @@ export interface CallContextPush {
     /** The exact turn_id from the event, identifying the question being answered. Required except for disposition=facts. */
     turn_id?: string | null;
     "X-Push-Token"?: string | null;
-    /** The facts for the caller, in plain text, e.g. "John emailed yesterday about an invoice." The hosted voice rephrases them. Required unless disposition is noop. */
+    /** The facts for the caller, in plain text, e.g. "John emailed yesterday about an invoice." The hosted voice rephrases them. Required unless disposition is noop or failed. */
     context?: string | null;
     /** What this push does with the open task. partial: one real fact so far, spoken now, task stays open. progress: a note for the voice, not spoken, task stays open. done (default): final facts, settles the task. failed: could not do it, settles the task. noop: settle the task with nothing to say; context not needed. facts: a briefing for the whole call at any time, no turn_id needed. */
     disposition?: CallContextPush.Disposition;
